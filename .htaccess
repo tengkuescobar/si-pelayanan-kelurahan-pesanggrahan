@@ -1,0 +1,2 @@
+# The Laravel web root is public/. Never serve project internals via XAMPP.
+Require all denied

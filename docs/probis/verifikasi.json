@@ -1,0 +1,111 @@
+{
+  "lingkup": "Dokumentasi perbandingan proses bisnis; bukan pengesahan SOP atau hasil uji aplikasi.",
+  "sumber": [
+    {
+      "nomor": 1,
+      "nama": "Laporan Capstone_Kelompok8 (1).pdf",
+      "sha256": "c7193c30ceed3d107736224aeb9634378e354d4d82f3973a9e9ee249ada2d718"
+    },
+    {
+      "nomor": 2,
+      "nama": "2026-12-18-pesanggrahan-design.md",
+      "sha256": "64bfaebf7c7fe451c66254737303744ccec7b47235bb5277ca6a270331f7e4f8"
+    },
+    {
+      "nomor": 3,
+      "nama": "2026-12-18-portal.md",
+      "sha256": "afc766edd73945c8fab6018d4b9253dae67c08e6715f9d5637623407f10b585c"
+    }
+  ],
+  "gambar_asli": [
+    {
+      "halaman_pdf": 48,
+      "halaman_cetak": 43,
+      "gambar": 1,
+      "xref": 306,
+      "berkas": "acuan/01-loket.jpeg",
+      "sha256": "f368dd7ce4f2970316cec25f78d2f359c8109cb87c4f5767d94f9383d750e6eb"
+    },
+    {
+      "halaman_pdf": 49,
+      "halaman_cetak": 44,
+      "gambar": 1,
+      "xref": 309,
+      "berkas": "acuan/03-pengaduan.jpeg",
+      "sha256": "a3c4c76a5ee3fceb8ac0c3d28e722d58322bbefa552cc326ae573937ce9245c8"
+    }
+  ],
+  "diagram": [
+    {
+      "halaman": 1,
+      "berkas": "01-as-is-pelayanan",
+      "simpul": 19,
+      "panah": 20,
+      "keputusan_ya_tidak": 2,
+      "skenario_alur": 4,
+      "piksel_png": [
+        3360,
+        2375
+      ],
+      "semua_simpul_terjangkau": true
+    },
+    {
+      "halaman": 2,
+      "berkas": "02-to-be-pelayanan",
+      "simpul": 35,
+      "panah": 39,
+      "keputusan_ya_tidak": 7,
+      "skenario_alur": 49,
+      "piksel_png": [
+        3360,
+        2375
+      ],
+      "semua_simpul_terjangkau": true
+    },
+    {
+      "halaman": 3,
+      "berkas": "03-as-is-pengaduan",
+      "simpul": 17,
+      "panah": 16,
+      "keputusan_ya_tidak": 1,
+      "skenario_alur": 2,
+      "piksel_png": [
+        3360,
+        2375
+      ],
+      "semua_simpul_terjangkau": true
+    },
+    {
+      "halaman": 4,
+      "berkas": "04-to-be-pengaduan",
+      "simpul": 22,
+      "panah": 24,
+      "keputusan_ya_tidak": 3,
+      "skenario_alur": 6,
+      "piksel_png": [
+        3360,
+        2375
+      ],
+      "semua_simpul_terjangkau": true
+    }
+  ],
+  "pdf": {
+    "berkas": "Proses-Bisnis-Pesanggrahan.pdf",
+    "format": "A3 mendatar, vektor",
+    "jumlah_halaman": 4
+  },
+  "sha256": {
+    "README.md": "2800751e64e2217cd92661db36d759a747ae3b8890600607f1e18d858d285997",
+    "Proses-Bisnis-Pesanggrahan.pdf": "c90e3a2a2e69dd23a5d66b0163f8d23ac5bd3cdbe593574cb2a6a364ac0206bf",
+    "svg/01-as-is-pelayanan.svg": "3046d03d713c549a4ec9335e7fca4f550d14bb1f5aed0f4bef0c24ecf6f3c15f",
+    "svg/02-to-be-pelayanan.svg": "7490c4fcc95a62572bd07c9dd597b86e091cbfcdbf74814e907993dd97a60b3f",
+    "svg/03-as-is-pengaduan.svg": "587492a4fbcb87813bde05632eceec8ef49137fa2b23ea6765d14330acb76e6d",
+    "svg/04-to-be-pengaduan.svg": "328c58db1b4a8ba2dcbf042af6285654372e758dcd15663dd10d9b09cfaa4874",
+    "png/01-as-is-pelayanan.png": "5e4248f42288cb08d8e2953bfa0c4774d74b1dbcd8fcc0c9f9df171d0365e3b8",
+    "png/02-to-be-pelayanan.png": "b127922dc8a8cbf75da3ab557f6dd71f0c46856c3971fe5ebb85778ab31622d3",
+    "png/03-as-is-pengaduan.png": "3dd50a21479044b9d4f2bbbc2162633a78ce24d86903038ebd895b9f3a13b994",
+    "png/04-to-be-pengaduan.png": "4b8039ba3afe70080c4e8569b5c4a6334fa65dfcad29147d77cf4b001e9de052"
+  },
+  "jumlah_skenario_alur": 61,
+  "jumlah_keputusan": 13
+}

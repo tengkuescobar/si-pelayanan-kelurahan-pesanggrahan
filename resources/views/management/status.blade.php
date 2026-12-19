@@ -1,0 +1,1 @@
+<span class="badge {{ $active ? 'mg-on' : 'mg-off' }}">{{ $active ? 'Aktif' : 'Nonaktif' }}</span>

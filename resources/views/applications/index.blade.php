@@ -1,0 +1,10 @@
+@extends('layout')
+@section('title',$staff?'Antrean pelayanan':'Pengajuan saya')
+@section('content')
+<div class="page-head"><div><h1>{{$staff?'Antrean pelayanan':'Pengajuan saya'}}</h1><p class="muted">{{$staff?'Periksa data dan berkas, lalu catat tindak lanjut permohonan.':'Lanjutkan draf, periksa jadwal dan lihat tanggapan petugas.'}}</p></div>@unless($staff)<a class="btn btn-primary" href="/layanan">Ajukan layanan</a>@endunless</div>
+<div class="card stack"><form class="toolbar"><label>Status<select name="status"><option value="">Semua status</option>@foreach(\App\Models\Application::LABELS as $v=>$label)@if(!$staff||$v!=='draft')<option value="{{$v}}" @selected(request('status')===$v)>{{$label}}</option>@endif @endforeach</select></label><label class="grow">Cari pengajuan<input name="q" value="{{request('q')}}" placeholder="Nomor atau nama layanan" maxlength="100"></label><button class="btn btn-primary">Cari</button>@if(request()->filled('status')||request()->filled('q'))<a class="btn" href="{{url()->current()}}">Reset</a>@endif</form>
+<div class="table-wrap"><table class="responsive-table"><thead><tr><th>Pengajuan</th>@if($staff)<th>Pemohon</th>@endif<th>Status</th><th>Diperbarui</th><th>Tindakan</th></tr></thead><tbody>
+@forelse($items as $a)<tr><td data-label="Pengajuan"><strong>{{$a->reference}}</strong><small>{{$a->snapshot['name']}}</small></td>@if($staff)<td data-label="Pemohon">{{$a->applicant->name}}</td>@endif<td data-label="Status"><span class="badge {{$a->status}}">{{$a->label()}}</span></td><td data-label="Diperbarui">{{$a->updated_at->format('d/m/Y H:i')}}</td><td data-label="Tindakan"><a class="btn btn-secondary" href="/pengajuan/{{$a->id}}">Detail</a></td></tr>
+@empty<tr><td colspan="5" class="empty">Belum ada pengajuan yang sesuai.</td></tr>@endforelse
+</tbody></table></div>{{$items->links()}}</div>
+@endsection

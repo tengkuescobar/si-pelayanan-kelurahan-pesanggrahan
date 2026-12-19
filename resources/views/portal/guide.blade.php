@@ -1,0 +1,10 @@
+@extends('layout')
+@section('title','Panduan layanan')
+@section('content')
+<div class="stack"><h1>Panduan layanan</h1><div class="split"><div class="stack"><section class="card"><h2>Pengajuan dokumen</h2><ol class="steps"><li><a href="/layanan">Pilih layanan</a> dan periksa semua persyaratan.</li><li>Masuk atau buat akun warga. Isi data uji dan simpan draf untuk melanjutkan nanti.</li><li>Jika perlu, cetak draf. Lengkapi tanda tangan fisik dan unggah hasil pemindaian sesuai persyaratan.</li><li>Kirim pengajuan. Simpan nomor untuk <a href="/lacak">melacak status</a>. Jika diminta revisi, perbaiki pengajuan yang sama.</li></ol></section>
+<section class="card" id="kunjungan"><h2>Jadwal kunjungan</h2><p>Jadwal dari petugas tercantum pada detail pengajuan dan notifikasi. Bawa dokumen asli bila diminta. Jadwal pemeriksaan tidak berarti dokumen sudah siap diambil.</p><p>Status <strong>Selesai</strong> berarti pemrosesan tuntas. Untuk hasil fisik, status <strong>Diterima Warga</strong> baru dicatat setelah penyerahan.</p></section>
+<section class="card"><h2>Pengaduan wilayah</h2><p><a href="/pengaduan">Sampaikan laporan</a> disertai RT/RW dan lokasi yang jelas. Bukti bersifat opsional. Pantau tanggapan lewat nomor tiket dan akun Anda.</p><p>Untuk dugaan pungli atau pelanggaran sensitif gunakan kanal pengawasan resmi. Jangan kirim identitas korban melalui formulir umum.</p></section></div>
+<aside class="card" id="formulir"><h2>Formulir kosong</h2><p class="muted">Referensi dari arsip proyek. Konfirmasi versi yang berlaku ke petugas.</p>
+@foreach(['f102'=>'F-1.02 · Pendaftaran penduduk','f103'=>'F-1.03 · Perpindahan penduduk','f106'=>'F-1.06 · Perubahan elemen data'] as $code=>$label)<div class="list-row"><strong>{{$label}}</strong><a href="/templates/{{$code}}.pdf" download class="btn btn-secondary" aria-label="Unduh {{$label}}">PDF ↓</a></div>@endforeach
+<p class="muted">Aplikasi lokal ini tidak menerbitkan izin, dokumen kependudukan atau tanda tangan elektronik resmi.</p></aside></div></div>
+@endsection

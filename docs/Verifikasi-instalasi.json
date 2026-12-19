@@ -1,0 +1,27 @@
+{
+  "source_sha256": "893d5ba417453fd13cfa2ec52d15a183040e3cba79845686df19669086524068",
+  "local_phpunit": {
+    "tests": 37,
+    "assertions": 685,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "clean_zip_phpunit": {
+    "tests": 37,
+    "assertions": 685,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "blade_view_cache_in_extracted_copy": "passed",
+  "guest_protected_redirects": 11,
+  "application_routes": 52,
+  "public_get": {
+    "/": 200,
+    "/layanan": 200,
+    "/pengaduan": 200,
+    "/daftar": 200
+  },
+  "install_scope": "Local SQLite only. Pulled missing dependencies through Composer with network access. No vendor, user accounts, credentials or application database in ZIP."
+}

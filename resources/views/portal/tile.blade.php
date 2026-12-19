@@ -1,0 +1,1 @@
+<a class="card tile" href="/layanan/{{$item->id}}"><div class="tile-mark"><x-icon :name="(['kk'=>'users','waris'=>'book','pindah'=>'pin','nib'=>'store'][$item->code]??'file')" size="26"/> {{$item->category}}</div><h3>{{$item->name}}</h3><p class="muted">{{$item->description}}</p><span>Lihat persyaratan <x-icon name="arrow" size="17"/></span></a>

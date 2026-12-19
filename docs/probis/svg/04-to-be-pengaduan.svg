@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1357" viewBox="0 0 1920 1357" role="img" aria-labelledby="judul uraian" xml:lang="id">
+  <title id="judul">TO-BE | Pengaduan langsung ke kelurahan</title>
+  <desc id="uraian">Portal menerima laporan lokal tanpa koneksi API ke JAKI/CRM. Warga tetap dapat menggunakan kanal resmi pemerintah. Diagram proses bergaya BPMN untuk Kelurahan Pesanggrahan. Bukan SOP final.</desc>
+  <g id="kepala">
+    <rect x="0" y="0" width="1920" height="1357" fill="#FFFFFF" />
+    <rect x="48" y="25" width="9" height="21" fill="#086954" />
+    <text x="71" y="42.44" text-anchor="start" font-family="Arial" font-size="19" font-weight="bold" fill="#086954">KELURAHAN PESANGGRAHAN     /     PROSES BISNIS</text>
+    <text x="1872" y="42.44" text-anchor="end" font-family="Arial" font-size="19" font-weight="bold" fill="#086954">TO-BE     /     USULAN LOKAL   /   UC-06–08</text>
+    <text x="48" y="98.25" text-anchor="start" font-family="Arial" font-size="45" font-weight="bold" fill="#122F43">Pengaduan langsung ke kelurahan</text>
+    <text x="50" y="137.8" text-anchor="start" font-family="Arial" font-size="23" font-weight="normal" fill="#385566">Portal menerima laporan lokal tanpa koneksi API ke JAKI/CRM. Warga tetap dapat menggunakan kanal resmi pemerintah.</text>
+  </g>
+  <g id="lajur-warga">
+    <rect x="48" y="164" width="1824" height="200" fill="#F7FAFC" stroke="#A9C4CF" stroke-width="1.7" />
+    <rect x="48" y="164" width="162" height="200" fill="#E2EFF4" stroke="#A9C4CF" stroke-width="1.7" />
+    <text x="129.0" y="255.25" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#0B486A">Warga</text>
+    <text x="129.0" y="289.94" text-anchor="middle" font-family="Arial" font-size="20" font-weight="normal" fill="#385566">Pelapor</text>
+  </g>
+  <g id="lajur-portal">
+    <rect x="48" y="364" width="1824" height="206" fill="#EEF5F8" stroke="#A9C4CF" stroke-width="1.7" />
+    <rect x="48" y="364" width="162" height="206" fill="#D8EAF0" stroke="#A9C4CF" stroke-width="1.7" />
+    <text x="129.0" y="458.25" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#0B486A">Portal</text>
+    <text x="129.0" y="492.94" text-anchor="middle" font-family="Arial" font-size="20" font-weight="normal" fill="#385566">Kelurahan</text>
+  </g>
+  <g id="lajur-petugas">
+    <rect x="48" y="570" width="1824" height="610" fill="#F7FAFC" stroke="#A9C4CF" stroke-width="1.7" />
+    <rect x="48" y="570" width="162" height="610" fill="#E2EFF4" stroke="#A9C4CF" stroke-width="1.7" />
+    <text x="129.0" y="866.25" text-anchor="middle" font-family="Arial" font-size="24" font-weight="bold" fill="#0B486A">Petugas</text>
+    <text x="129.0" y="900.94" text-anchor="middle" font-family="Arial" font-size="20" font-weight="normal" fill="#385566">Kelurahan</text>
+  </g>
+  <g id="mulai" data-lajur="warga" data-jenis="start">
+    <circle cx="264" cy="251" r="18.0" fill="#E0F6ED" stroke="#086954" stroke-width="3.5" />
+  </g>
+  <g id="ket-mulai">
+    <text x="264" y="301.78" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#086954">Mulai</text>
+  </g>
+  <g id="akun" data-lajur="warga" data-jenis="task">
+    <rect x="329.0" y="201.0" width="206" height="100" rx="14" ry="14" fill="#FFFFFF" stroke="#356A80" stroke-width="2.5" />
+    <text x="432" y="245.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Masuk dengan</text>
+    <text x="432" y="272.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">akun warga</text>
+  </g>
+  <g id="isi" data-lajur="warga" data-jenis="task">
+    <rect x="591.5" y="192.0" width="337" height="118" rx="14" ry="14" fill="#FFFFFF" stroke="#356A80" stroke-width="2.5" />
+    <text x="760" y="231.89" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Isi judul, kategori, lokasi</text>
+    <text x="760" y="258.8" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">RT/RW, dan uraian.</text>
+    <text x="760" y="285.71" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Bukti bersifat opsional.</text>
+  </g>
+  <g id="kirim-ulang" data-lajur="warga" data-jenis="merge">
+    <polygon points="1001,231.0 1021.0,251 1001,271.0 981.0,251" fill="#FFF9E5" stroke="#B07617" stroke-width="2.5" stroke-linejoin="round" />
+  </g>
+  <g id="kirim" data-lajur="warga" data-jenis="task">
+    <rect x="1063.0" y="201.0" width="208" height="100" rx="14" ry="14" fill="#FFFFFF" stroke="#356A80" stroke-width="2.5" />
+    <text x="1167" y="245.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Kirim</text>
+    <text x="1167" y="272.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">pengaduan</text>
+  </g>
+  <g id="lengkapi" data-lajur="warga" data-jenis="task">
+    <rect x="1299.0" y="201.0" width="208" height="100" rx="14" ry="14" fill="#FFF2E4" stroke="#AD6427" stroke-width="2.5" />
+    <text x="1403" y="245.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#723A10">Lengkapi isian</text>
+    <text x="1403" y="272.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#723A10">wajib</text>
+  </g>
+  <g id="lihat" data-lajur="warga" data-jenis="task">
+    <rect x="1556.0" y="192.0" width="230" height="118" rx="14" ry="14" fill="#DFF4ED" stroke="#21846C" stroke-width="2.5" />
+    <text x="1671" y="232.72" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#075C4B">Lihat status,</text>
+    <text x="1671" y="258.46" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#075C4B">alasan, atau hasil</text>
+    <text x="1671" y="284.2" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#075C4B">pada tiket sendiri</text>
+  </g>
+  <g id="cek" data-lajur="portal" data-jenis="task">
+    <rect x="1066.0" y="416.0" width="202" height="100" rx="14" ry="14" fill="#FFFFFF" stroke="#356A80" stroke-width="2.5" />
+    <text x="1167" y="460.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Periksa isian</text>
+    <text x="1167" y="487.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">wajib</text>
+  </g>
+  <g id="lengkap" data-lajur="portal" data-jenis="decision">
+    <polygon points="770,393.0 878.0,466 770,539.0 662.0,466" fill="#FFF2C7" stroke="#B07617" stroke-width="2.5" stroke-linejoin="round" />
+    <text x="770" y="461.36" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#613F0F">Data</text>
+    <text x="770" y="485.56" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#613F0F">lengkap?</text>
+  </g>
+  <g id="tiket" data-lajur="portal" data-jenis="task">
+    <rect x="215.0" y="414.0" width="276" height="104" rx="14" ry="14" fill="#E4F3FB" stroke="#297194" stroke-width="2.5" />
+    <text x="353" y="460.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#134866">Catat pengaduan dan</text>
+    <text x="353" y="487.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#134866">terbitkan nomor tiket</text>
+  </g>
+  <g id="informasi" data-lajur="portal" data-jenis="task">
+    <rect x="1556.0" y="410.0" width="230" height="112" rx="14" ry="14" fill="#E4F3FB" stroke="#297194" stroke-width="2.5" />
+    <text x="1671" y="447.72" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#134866">Tampilkan status,</text>
+    <text x="1671" y="473.46" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#134866">alasan, atau hasil</text>
+    <text x="1671" y="499.2" text-anchor="middle" font-family="Arial" font-size="22" font-weight="normal" fill="#134866">kepada pelapor</text>
+  </g>
+  <g id="verifikasi" data-lajur="petugas" data-jenis="task">
+    <rect x="242.0" y="705.0" width="222" height="100" rx="14" ry="14" fill="#FFFFFF" stroke="#356A80" stroke-width="2.5" />
+    <text x="353" y="749.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Periksa isi dan</text>
+    <text x="353" y="776.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">lokasi laporan</text>
+  </g>
+  <g id="duplikat" data-lajur="petugas" data-jenis="decision">
+    <polygon points="633,695.0 731.0,755 633,815.0 535.0,755" fill="#FFF2C7" stroke="#B07617" stroke-width="2.5" stroke-linejoin="round" />
+    <text x="633" y="762.46" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#613F0F">Duplikat?</text>
+  </g>
+  <g id="ranah" data-lajur="petugas" data-jenis="decision">
+    <polygon points="956,680.0 1085.0,755 956,830.0 827.0,755" fill="#FFF2C7" stroke="#B07617" stroke-width="2.5" stroke-linejoin="round" />
+    <text x="956" y="750.36" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#613F0F">Kewenangan</text>
+    <text x="956" y="774.56" text-anchor="middle" font-family="Arial" font-size="22" font-weight="bold" fill="#613F0F">kelurahan?</text>
+  </g>
+  <g id="ganda" data-lajur="petugas" data-jenis="task">
+    <rect x="1153.0" y="599.0" width="330" height="92" rx="14" ry="14" fill="#FFF2E4" stroke="#AD6427" stroke-width="2.5" />
+    <text x="1318" y="639.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#723A10">Tandai Duplikat dan</text>
+    <text x="1318" y="666.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#723A10">catat alasannya</text>
+  </g>
+  <g id="luar" data-lajur="petugas" data-jenis="task">
+    <rect x="1153.0" y="751.0" width="330" height="122" rx="14" ry="14" fill="#FFF2E4" stroke="#AD6427" stroke-width="2.5" />
+    <text x="1318" y="792.89" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#723A10">Catat alasan di luar</text>
+    <text x="1318" y="819.8" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#723A10">kewenangan dan arahkan</text>
+    <text x="1318" y="846.71" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#723A10">ke instansi yang tepat</text>
+  </g>
+  <g id="valid" data-lajur="petugas" data-jenis="task">
+    <rect x="242.0" y="973.0" width="220" height="110" rx="14" ry="14" fill="#FFFFFF" stroke="#356A80" stroke-width="2.5" />
+    <text x="352" y="1022.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Nyatakan valid</text>
+    <text x="352" y="1049.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">dan cek kategori</text>
+  </g>
+  <g id="tetapkan" data-lajur="petugas" data-jenis="task">
+    <rect x="515.0" y="966.0" width="302" height="124" rx="14" ry="14" fill="#FFFFFF" stroke="#356A80" stroke-width="2.5" />
+    <text x="666" y="1008.89" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Tetapkan prioritas,</text>
+    <text x="666" y="1035.8" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">penanggung jawab,</text>
+    <text x="666" y="1062.71" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">dan tenggat</text>
+  </g>
+  <g id="tindak" data-lajur="petugas" data-jenis="task">
+    <rect x="873.0" y="966.0" width="262" height="124" rx="14" ry="14" fill="#FFFFFF" stroke="#356A80" stroke-width="2.5" />
+    <text x="1004" y="1008.89" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">Tindak lanjuti, catat</text>
+    <text x="1004" y="1035.8" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">perkembangan dan</text>
+    <text x="1004" y="1062.71" text-anchor="middle" font-family="Arial" font-size="23" font-weight="normal" fill="#122F43">bukti penanganan</text>
+  </g>
+  <g id="hasil" data-lajur="petugas" data-jenis="task">
+    <rect x="1179.0" y="974.0" width="278" height="108" rx="14" ry="14" fill="#DFF4ED" stroke="#21846C" stroke-width="2.5" />
+    <text x="1318" y="1022.34" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="#075C4B">Catat hasil dan</text>
+    <text x="1318" y="1049.25" text-anchor="middle" font-family="Arial" font-size="23" font-weight="bold" fill="#075C4B">tandai Selesai</text>
+  </g>
+  <g id="keluaran" data-lajur="petugas" data-jenis="merge">
+    <polygon points="1577,792.0 1597.0,812 1577,832.0 1557.0,812" fill="#FFF9E5" stroke="#B07617" stroke-width="2.5" stroke-linejoin="round" />
+  </g>
+  <g id="akhir" data-lajur="warga" data-jenis="end">
+    <circle cx="1831" cy="251" r="18.0" fill="#FFFFFF" stroke="#9D3D2A" stroke-width="6" />
+  </g>
+  <g id="ket-akhir">
+    <text x="1831" y="302" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#9D3D2A">Akhir</text>
+  </g>
+  <g id="alur-mulai--akun" data-dari="mulai" data-ke="akun" data-guard="">
+    <path d="M282.0,251 L329.0,251 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="329.0,251 315.0,245.0 315.0,257.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-akun--isi" data-dari="akun" data-ke="isi" data-guard="">
+    <path d="M535.0,251 L591.5,251 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="591.5,251 577.5,245.0 577.5,257.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-isi--kirim-ulang" data-dari="isi" data-ke="kirim-ulang" data-guard="">
+    <path d="M928.5,251 L981.0,251 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="981.0,251 967.0,245.0 967.0,257.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-kirim-ulang--kirim" data-dari="kirim-ulang" data-ke="kirim" data-guard="">
+    <path d="M1021.0,251 L1063.0,251 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1063.0,251 1049.0,245.0 1049.0,257.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-kirim--cek" data-dari="kirim" data-ke="cek" data-guard="">
+    <path d="M1167,301.0 L1167,416.0 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1167,416.0 1173.0,402.0 1161.0,402.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-cek--lengkap" data-dari="cek" data-ke="lengkap" data-guard="">
+    <path d="M 1066.0,466 L 878.0,466" stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="878.0,466 892.0,472.0 892.0,460.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-lengkap--lengkapi" data-dari="lengkap" data-ke="lengkapi" data-guard="Tidak">
+    <path d="M 770,539.0 L 770,555 L 1403,555 L 1403,301.0" stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1403,301.0 1397.0,315.0 1409.0,315.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="label-alur-lengkap--lengkapi">
+    <text x="925" y="538" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#89490B">Tidak</text>
+  </g>
+  <g id="alur-lengkapi--kirim-ulang" data-dari="lengkapi" data-ke="kirim-ulang" data-guard="">
+    <path d="M 1403,201.0 L 1403,186 L 1001,186 L 1001,231.0" stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1001,231.0 1007.0,217.0 995.0,217.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-lengkap--tiket" data-dari="lengkap" data-ke="tiket" data-guard="Ya">
+    <path d="M 662.0,466 L 491.0,466" stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="491.0,466 505.0,472.0 505.0,460.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="label-alur-lengkap--tiket">
+    <text x="578" y="448" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#086954">Ya</text>
+  </g>
+  <g id="alur-tiket--verifikasi" data-dari="tiket" data-ke="verifikasi" data-guard="">
+    <path d="M 353,518.0 L 353,705.0" stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="353,705.0 359.0,691.0 347.0,691.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-verifikasi--duplikat" data-dari="verifikasi" data-ke="duplikat" data-guard="">
+    <path d="M464.0,755 L535.0,755 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="535.0,755 521.0,749.0 521.0,761.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-duplikat--ganda" data-dari="duplikat" data-ke="ganda" data-guard="Ya">
+    <path d="M633,695.0 L633,645 M633,645 L1153.0,645 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1153.0,645 1139.0,639.0 1139.0,651.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="label-alur-duplikat--ganda">
+    <text x="684" y="628.78" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#086954">Ya</text>
+  </g>
+  <g id="alur-duplikat--ranah" data-dari="duplikat" data-ke="ranah" data-guard="Tidak">
+    <path d="M731.0,755 L827.0,755 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="827.0,755 813.0,749.0 813.0,761.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="label-alur-duplikat--ranah">
+    <text x="780" y="735.78" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#89490B">Tidak</text>
+  </g>
+  <g id="alur-ranah--luar" data-dari="ranah" data-ke="luar" data-guard="Tidak">
+    <path d="M1085.0,755 L1117,755 M1117,755 L1117,812 M1117,812 L1153.0,812 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1153.0,812 1139.0,806.0 1139.0,818.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="label-alur-ranah--luar">
+    <text x="1125" y="735.78" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#89490B">Tidak</text>
+  </g>
+  <g id="alur-ranah--valid" data-dari="ranah" data-ke="valid" data-guard="Ya">
+    <path d="M956,830.0 L956,911 M956,911 L352,911 M352,911 L352,973.0 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="352,973.0 358.0,959.0 346.0,959.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="label-alur-ranah--valid">
+    <text x="984" y="876.78" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold" fill="#086954">Ya</text>
+  </g>
+  <g id="alur-valid--tetapkan" data-dari="valid" data-ke="tetapkan" data-guard="">
+    <path d="M462.0,1028 L515.0,1028 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="515.0,1028 501.0,1022.0 501.0,1034.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-tetapkan--tindak" data-dari="tetapkan" data-ke="tindak" data-guard="">
+    <path d="M817.0,1028 L873.0,1028 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="873.0,1028 859.0,1022.0 859.0,1034.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-tindak--hasil" data-dari="tindak" data-ke="hasil" data-guard="">
+    <path d="M1135.0,1028 L1179.0,1028 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1179.0,1028 1165.0,1022.0 1165.0,1034.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-hasil--keluaran" data-dari="hasil" data-ke="keluaran" data-guard="">
+    <path d="M1457.0,1028 L1577,1028 M1577,1028 L1577,832.0 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1577,832.0 1571.0,846.0 1583.0,846.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-ganda--keluaran" data-dari="ganda" data-ke="keluaran" data-guard="">
+    <path d="M1483.0,645 L1577,645 M1577,645 L1577,792.0 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1577,792.0 1583.0,778.0 1571.0,778.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-luar--keluaran" data-dari="luar" data-ke="keluaran" data-guard="">
+    <path d="M1483.0,812 L1557.0,812 " stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1557.0,812 1543.0,806.0 1543.0,818.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-keluaran--informasi" data-dari="keluaran" data-ke="informasi" data-guard="">
+    <path d="M 1597.0,812 L 1671,812 L 1671,522.0" stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1671,522.0 1665.0,536.0 1677.0,536.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-informasi--lihat" data-dari="informasi" data-ke="lihat" data-guard="">
+    <path d="M 1671,410.0 L 1671,310.0" stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1671,310.0 1665.0,324.0 1677.0,324.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="alur-lihat--akhir" data-dari="lihat" data-ke="akhir" data-guard="">
+    <path d="M 1786.0,251 L 1813.0,251" stroke="#274C61" stroke-width="2.9" stroke-linecap="round" fill="none" />
+    <polygon points="1813.0,251 1799.0,245.0 1799.0,257.0" fill="#274C61" stroke="#274C61" stroke-width="1.4" stroke-linejoin="round" />
+  </g>
+  <g id="catatan">
+    <text x="49" y="1221.12" text-anchor="start" font-family="Arial" font-size="21" font-weight="bold" fill="#086954">Tiga hasil verifikasi</text>
+    <text x="49" y="1253.12" text-anchor="start" font-family="Arial" font-size="21" font-weight="normal" fill="#122F43">Duplikat dan Di Luar Kewenangan memerlukan alasan. Arahan kepada warga</text>
+    <text x="49" y="1279.12" text-anchor="start" font-family="Arial" font-size="21" font-weight="normal" fill="#122F43">bukan pengiriman otomatis ke instansi lain atau penyelesaian masalah.</text>
+    <text x="984" y="1221.12" text-anchor="start" font-family="Arial" font-size="21" font-weight="bold" fill="#086954">Siapa yang dapat melihat laporan?</text>
+    <text x="984" y="1253.12" text-anchor="start" font-family="Arial" font-size="21" font-weight="normal" fill="#122F43">Riwayat dan bukti hanya untuk pemilik serta Petugas terkait. RT/RW adalah</text>
+    <text x="984" y="1279.12" text-anchor="start" font-family="Arial" font-size="21" font-weight="normal" fill="#122F43">lokasi, bukan peran pengguna. Arahkan dugaan pungli ke kanal pengawasan resmi.</text>
+    <path d="M 48 1302 L 1872 1302" stroke="#A9C4CF" stroke-width="1.5" fill="none" />
+    <text x="49" y="1335.27" text-anchor="start" font-family="Arial" font-size="18.5" font-weight="normal" fill="#385566">Acuan   [2] 2026-12-18-pesanggrahan-design.md, bagian 2   /   [3] 2026-12-18-portal.md, tugas 3. Usulan ini bukan SOP final.</text>
+    <text x="1872" y="1335.78" text-anchor="end" font-family="Arial" font-size="20" font-weight="bold" fill="#086954">04   /   04</text>
+  </g>
+</svg>

@@ -1,0 +1,20 @@
+# Koordinator sementara. Ganti per area hanya setelah akun anggota diterima sebagai kolaborator.
+* @tengkuescobar
+# Anggota 1: portal dan pengajuan warga
+/resources/views/portal/ @tengkuescobar
+/resources/views/applications/form.blade.php @tengkuescobar
+/resources/views/applications/pdf.blade.php @tengkuescobar
+# Anggota 2: pemeriksaan, keputusan dan pengiriman pengaduan
+/resources/views/applications/actions.blade.php @tengkuescobar
+/resources/views/applications/queue.blade.php @tengkuescobar
+/resources/views/applications/review.blade.php @tengkuescobar
+/resources/views/complaints/create.blade.php @tengkuescobar
+# Anggota 3: penanganan, monitoring
+/resources/views/complaints/actions.blade.php @tengkuescobar
+/resources/views/complaints/show.blade.php @tengkuescobar
+/resources/views/monitoring/summary.blade.php @tengkuescobar
+# Anggota 4: rekap dan manajemen
+/resources/views/monitoring/pdf.blade.php @tengkuescobar
+/resources/views/management/ @tengkuescobar
+# Aturan spesifik terakhir berlaku; untuk file bersama, tulis semua reviewer pada satu baris.
+/.github/ @tengkuescobar
