@@ -6,6 +6,12 @@ Aplikasi Capstone untuk pengajuan administrasi dan pengaduan warga tingkat RT/RW
 
 **Mulai dari sini:** [Panduan instalasi dan demo](docs/PANDUAN-INSTALASI.md) · [Tugas per berkas](PEMBAGIAN-TUGAS.md) · [Alur kontribusi](CONTRIBUTING.md) · [Daftar Issue](https://github.com/tengkuescobar/si-pelayanan-kelurahan-pesanggrahan/issues) · [Empat diagram proses](docs/probis/README.md)
 
+## Koordinasi kelompok
+
+[Papan kerja](https://github.com/users/tengkuescobar/projects/1/views/1) · [Tabel PIC dan peninjau](https://github.com/users/tengkuescobar/projects/1/views/2) · [Milestone Waterfall](https://github.com/tengkuescobar/si-pelayanan-kelurahan-pesanggrahan/milestones)
+
+Pilih kartu sesuai PIC, sepakati penugasan lewat Issue, lalu buat branch dari `main`. Alur: **Backlog → Ready → In Progress → Code Review → Testing → Done**. Kolom PIC dan peninjau menunjukkan pembagian kerja; **Assignees** menunjukkan akun GitHub yang sudah ditugaskan. Akses ke papan privat dan ke repository diatur terpisah.
+
 ## Pembagian empat anggota
 
 Aplikasi sudah berfungsi sebelum dimasukkan ke GitHub. `main` adalah versi dasar bersama. Tabel berikut membagi tanggung jawab **pekerjaan lanjutan**, bukan atribusi penulisan kode lama. Setiap anggota menguji, memperbaiki atau mendokumentasikan temuan pada branch sendiri. Tidak perlu menyalin ulang seluruh aplikasi.
