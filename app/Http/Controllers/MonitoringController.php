@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class MonitoringController extends Controller
@@ -44,29 +45,36 @@ class MonitoringController extends Controller
         $applicationLabels = array_diff_key(Application::LABELS, ['draft' => true]);
         $complaintLabels = Complaint::LABELS;
         $region = ['nullable', 'regex:/^(?!0+$)[0-9]{1,3}$/D'];
-        $filters = $request->validate([
-            'from' => ['nullable', 'required_with:to', 'date_format:Y-m-d'],
-            'to' => ['bail', 'nullable', 'required_with:from', 'date_format:Y-m-d', 'after_or_equal:from'],
-            'application_status' => ['nullable', Rule::in(array_keys($applicationLabels))],
-            'complaint_status' => ['nullable', Rule::in(array_keys($complaintLabels))],
-            'rt' => $region, 'rw' => $region,
-        ], [
-            'required_with' => 'Isi tanggal mulai dan tanggal akhir sekaligus.',
-            'date_format' => 'Masukkan tanggal yang valid dengan format tahun-bulan-tanggal.',
-            'to.after_or_equal' => 'Tanggal akhir tidak boleh mendahului tanggal mulai.',
-            'in' => 'Pilihan status tidak valid.',
-            'regex' => ':attribute harus berupa angka 1 sampai 999.',
-        ], ['rt' => 'RT', 'rw' => 'RW']);
+        try {
+            $filters = $request->validate([
+                'from' => ['nullable', 'required_with:to', 'date_format:Y-m-d'],
+                'to' => ['bail', 'nullable', 'required_with:from', 'date_format:Y-m-d', 'after_or_equal:from'],
+                'application_status' => ['nullable', Rule::in(array_keys($applicationLabels))],
+                'complaint_status' => ['nullable', Rule::in(array_keys($complaintLabels))],
+                'rt' => $region, 'rw' => $region,
+            ], [
+                'required_with' => 'Isi tanggal mulai dan tanggal akhir sekaligus.',
+                'date_format' => 'Masukkan tanggal yang valid dengan format tahun-bulan-tanggal.',
+                'to.after_or_equal' => 'Tanggal akhir tidak boleh mendahului tanggal mulai.',
+                'in' => 'Pilihan status tidak valid.',
+                'regex' => ':attribute harus berupa angka 1 sampai 999.',
+            ], ['rt' => 'RT', 'rw' => 'RW']);
+        } catch (ValidationException $error) {
+            throw $error->redirectTo($request->routeIs('monitoring') ? '/monitoring' : '/rekap');
+        }
+
         $filters = array_filter($filters);
 
         // Satu pengiriman pertama per pengajuan, meski draf dibuat lebih awal atau ada revisi.
         $firstSent = DB::table('application_events')->where('status', 'submitted')
             ->select('application_id')->selectRaw('MIN(created_at) AS sent_at')->groupBy('application_id');
+        // Gunakan ekstraksi teks JSON sesuai mesin database agar nama tidak memuat tanda kutip tambahan.
+        $snapshotName = DB::connection()->getQueryGrammar()->wrap('a.snapshot->name');
         $applications = DB::table('applications as a')
             ->join('services as s', 's.id', '=', 'a.service_id')
             ->leftJoinSub($firstSent, 'sent', 'sent.application_id', '=', 'a.id')
             ->where('a.status', '!=', 'draft')
-            ->select('a.status')->selectRaw("COALESCE(NULLIF(json_extract(a.snapshot, '$.name'), ''), s.name) AS service, COUNT(*) AS total")
+            ->select('a.status')->selectRaw("COALESCE(NULLIF({$snapshotName}, ''), s.name) AS service, COUNT(*) AS total")
             ->groupBy('service', 'a.status')->orderBy('service');
         $complaints = DB::table('complaints as c')
             ->join('complaint_categories as k', 'k.id', '=', 'c.complaint_category_id')

@@ -179,7 +179,12 @@ class ManagementController extends Controller
 
     public function accounts(Request $request): View
     {
-        $q = $request->validate(['q' => 'nullable|string|max:100'])['q'] ?? '';
+        try {
+            $q = $request->validate(['q' => 'nullable|string|max:100'])['q'] ?? '';
+        } catch (ValidationException $error) {
+            throw $error->redirectTo('/kelola/akun');
+        }
+
         $accounts = User::query()
             ->when($q !== '', fn ($query) => $query->whereAny(['name', 'email'], 'like', "%$q%"))
             ->orderBy('name')->orderBy('id')->paginate(15)->withQueryString();
