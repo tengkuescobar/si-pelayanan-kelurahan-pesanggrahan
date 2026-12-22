@@ -9,6 +9,7 @@ use App\Models\Service;
 use App\Services\Workflow;
 use Dompdf\Dompdf;
 use Illuminate\Http\Request;
+use Illuminate\Validation\ValidationException;
 
 class ApplicationController extends Controller
 {
@@ -53,7 +54,11 @@ class ApplicationController extends Controller
     public function index(Request $r)
     {
         $staff = $r->user()->role === 'petugas';
-        $q = $r->validate(['q' => 'nullable|string|max:100', 'status' => 'nullable|string|max:40']);
+        try {
+            $q = $r->validate(['q' => 'nullable|string|max:100', 'status' => 'nullable|string|max:40']);
+        } catch (ValidationException $error) {
+            throw $error->redirectTo($staff ? '/petugas/pengajuan' : '/warga/pengajuan');
+        }
         $items = Application::with('applicant')->when(! $staff, fn ($b) => $b->where('user_id', auth()->id()), fn ($b) => $b->where('status', '!=', 'draft'))
             ->when($q['q'] ?? null, fn ($b, $text) => $b->where(fn ($t) => $t->where('reference', 'like', '%'.$text.'%')->orWhere('snapshot->name', 'like', '%'.$text.'%')))
             ->when($q['status'] ?? null, fn ($b, $s) => $b->where('status', $s))->latest('updated_at')->orderByDesc('id')->paginate(12)->withQueryString();
@@ -110,7 +115,12 @@ class ApplicationController extends Controller
     public function queue(Request $r, string $role)
     {
         abort_unless($r->user()->role === $role, 403);
-        $params = $r->validate(['status' => 'nullable|in:all,pending,returned,approved', 'q' => 'nullable|string|max:80']);
+        try {
+            $params = $r->validate(['status' => 'nullable|in:all,pending,returned,approved', 'q' => 'nullable|string|max:80']);
+        } catch (ValidationException $error) {
+            // The previous URL may contain the same invalid query.
+            throw $error->redirectTo('/'.$role.'/pengesahan');
+        }
         $status = $params['status'] ?? 'pending';
         $q = $params['q'] ?? '';
         $items = Decision::with(['document', 'application.applicant'])->where('role', $role)->when($status !== 'all', fn ($b) => $b->where('status', $status))->when($q !== '', fn ($b) => $b->whereHas('application', fn ($a) => $a->where('reference', 'like', '%'.$q.'%')))->latest('id')->paginate(12)->withQueryString();

@@ -30,8 +30,13 @@ class ComplaintController extends Controller
 
     public function index(Request $request)
     {
-        $status = $request->validate(['status' => ['nullable', 'string', Rule::in(array_keys(Complaint::LABELS))]])['status'] ?? null;
         $staff = $request->user()->role === 'petugas';
+        try {
+            $status = $request->validate(['status' => ['nullable', 'string', Rule::in(array_keys(Complaint::LABELS))]])['status'] ?? null;
+        } catch (ValidationException $error) {
+            throw $error->redirectTo($staff ? '/petugas/pengaduan' : '/warga/pengaduan');
+        }
+
         $tickets = Complaint::visibleTo($request->user())->with('category')
             ->when($status, fn ($query) => $query->where('status', $status))
             ->latest('id')->paginate(10)->withQueryString();

@@ -20,7 +20,12 @@ class PortalController extends Controller
 
     public function catalog(Request $r)
     {
-        $q = trim($r->validate(['q' => 'nullable|string|max:100'])['q'] ?? '');
+        try {
+            $q = trim($r->validate(['q' => 'nullable|string|max:100'])['q'] ?? '');
+        } catch (ValidationException $error) {
+            // The previous URL can itself contain the invalid query.
+            throw $error->redirectTo('/layanan');
+        }
         $services = Service::where('active', true)->when($q !== '', fn ($b) => $b->where(function ($sub) use ($q) {
             foreach (['name', 'description', 'category', 'code'] as $key) {
                 $sub->orWhere($key, 'like', "%$q%");
@@ -39,7 +44,11 @@ class PortalController extends Controller
 
     public function track(Request $r)
     {
-        $number = strtoupper(trim($r->validate(['nomor' => 'nullable|string|max:90'])['nomor'] ?? ''));
+        try {
+            $number = strtoupper(trim($r->validate(['nomor' => 'nullable|string|max:90'])['nomor'] ?? ''));
+        } catch (ValidationException $error) {
+            throw $error->redirectTo('/lacak');
+        }
         $status = null;
         $kind = null;
         if ($number !== '') {
