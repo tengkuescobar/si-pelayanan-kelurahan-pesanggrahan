@@ -2,7 +2,7 @@
 @section('title','Profil saya')
 @section('content')
 <div class="page-head"><h1>{{auth()->user()->role==='lurah'?'Ruang Lurah':'Profil saya'}}</h1></div>
-<div class="grid grid-2"><section class="card stack"><h2>{{auth()->user()->name}}</h2><div>{{auth()->user()->email}}<p class="muted">{{ucfirst(auth()->user()->role)}}{{auth()->user()->can_manage?' · Pengelola':''}}</p></div>
+<div class="grid grid-2"><section class="card stack"><h2>{{auth()->user()->name}}</h2><div>{{auth()->user()->email}}<p class="muted">{{ucfirst(auth()->user()->role)}}</p></div>
 @if(auth()->user()->role==='lurah')<a href="/lurah/pengesahan">Periksa dokumen menunggu pengesahan →</a><a href="/monitoring">Monitoring pelayanan →</a><a href="/rekap">Rekapitulasi →</a>
 @elseif(auth()->user()->role==='petugas')<a href="/petugas/pengajuan">Antrean pelayanan →</a><a href="/petugas/pengaduan">Pengaduan wilayah →</a>
 @else<a href="/warga/pengajuan">Pengajuan saya →</a><a href="/warga/pengaduan">Pengaduan saya →</a>@endif

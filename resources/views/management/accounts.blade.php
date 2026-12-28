@@ -28,7 +28,7 @@
                         <small class="muted">{{ $account->email }}</small>
                     </div>
                 </div></td>
-                <td>{{ ucfirst($account->role) }} @if($account->can_manage)<small class="muted">Pengelola</small>@endif</td>
+                <td>{{ ucfirst($account->role) }}</td>
                 @if($account->awaitingApproval())
                 <td><strong>Menunggu persetujuan</strong></td>
                 <td><a class="btn btn-primary" href="/kelola/akun/{{ $account->id }}/verifikasi">Periksa NIK</a></td>

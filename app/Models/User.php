@@ -10,8 +10,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['name', 'email', 'password', 'role', 'phone', 'is_active', 'can_manage'])]
-#[Hidden(['password', 'remember_token', 'nik', 'nik_hash'])]
+#[Fillable(['name', 'email', 'password', 'role', 'phone', 'is_active'])]
+#[Hidden(['password', 'remember_token', 'can_manage', 'nik', 'nik_hash'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -26,7 +26,7 @@ class User extends Authenticatable
 
     public function awaitingApproval(): bool
     {
-        // Akun lama dan akun yang dibuat pengelola tidak berasal dari pendaftaran mandiri.
+        // Akun lama dan akun yang dibuat petugas tidak berasal dari pendaftaran mandiri.
         return $this->nik_hash !== null && $this->approved_at === null;
     }
 

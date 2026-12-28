@@ -25,12 +25,6 @@
             <input name="phone" type="tel" value="{{ old('phone', $account->phone) }}" pattern="\+?[0-9]{9,15}" maxlength="16" autocomplete="off">
         </label>
     </div>
-    <div id="mg-permission">
-        <input type="hidden" name="can_manage" value="0">
-        <label class="mg-check"><input type="checkbox" name="can_manage" value="1" @checked(old('can_manage', $account->can_manage))>
-            Izinkan Petugas mengelola akun, layanan, dan kategori pengaduan
-        </label>
-    </div>
     <div><h2>Kata sandi akun</h2>
         <p class="muted" id="mg-password-help">Gunakan 12 sampai 72 karakter. @if($account->exists)Kosongkan kedua kolom jika kata sandi tidak berubah.@endif</p>
     </div>
@@ -53,15 +47,3 @@
     </div>
 </form>
 @endsection
-@push('scripts')
-<script>
-const role = document.getElementById('mg-role');
-const permission = document.getElementById('mg-permission');
-function showPermission() {
-    permission.hidden = role.value !== 'petugas';
-    permission.querySelector('[type=checkbox]').disabled = permission.hidden;
-}
-role.addEventListener('change', showPermission);
-showPermission();
-</script>
-@endpush

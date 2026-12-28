@@ -16,7 +16,7 @@ class ManagementTest extends TestCase
 
     private function manager(bool $active = true): User
     {
-        return User::factory()->create(['role' => 'petugas', 'is_active' => $active, 'can_manage' => true]);
+        return User::factory()->create(['role' => 'petugas', 'is_active' => $active, 'can_manage' => false]);
     }
 
     private function definition(): array
@@ -104,12 +104,12 @@ class ManagementTest extends TestCase
         $this->assertDatabaseCount('complaint_categories', 1);
     }
 
-    public function test_manager_whose_permission_was_just_revoked_cannot_write_with_a_stale_session(): void
+    public function test_staff_whose_role_just_changed_cannot_write_with_a_stale_session(): void
     {
         $this->manager();
         $actor = $this->manager();
         $this->actingAs($actor);
-        User::whereKey($actor->id)->update(['can_manage' => false]);
+        User::whereKey($actor->id)->update(['role' => 'warga']);
         $this->post('/kelola/layanan', $this->definition())->assertForbidden();
         $this->post('/kelola/kategori', ['name' => 'Jalan', 'active' => 1])->assertForbidden();
         $this->post("/kelola/akun/$actor->id/status", ['is_active' => 0])->assertForbidden();
@@ -123,7 +123,7 @@ class ManagementTest extends TestCase
         $first = $this->manager();
         $second = $this->manager();
         $this->actingAs($first)->post("/kelola/akun/$first->id", [
-            'name' => $first->name, 'email' => $first->email, 'role' => 'petugas', 'is_active' => '1', 'can_manage' => '0',
+            'name' => $first->name, 'email' => $first->email, 'role' => 'warga', 'is_active' => '1',
         ])->assertSessionHasNoErrors()->assertRedirect('/profil');
         $this->get('/kelola/akun')->assertForbidden();
         $this->actingAs($second)->get('/kelola/akun')->assertOk();
@@ -144,13 +144,28 @@ class ManagementTest extends TestCase
         $this->assertSame('surat_uji', $service->code);
     }
 
-    public function test_management_requires_an_active_authorized_petugas(): void
+    public function test_staff_have_equal_access_regardless_of_the_legacy_flag(): void
+    {
+        foreach ([false, true] as $legacy) {
+            $actor = User::factory()->create(['role' => 'petugas', 'is_active' => true, 'can_manage' => $legacy]);
+            $this->actingAs($actor)->get('/profil')->assertOk()->assertSee('Kelola akun')->assertDontSee('· Pengelola');
+            $this->get('/kelola/akun')->assertOk()->assertDontSee('>Pengelola<', false);
+            $this->get('/kelola/akun/tambah')->assertOk()->assertDontSee('can_manage', false);
+            $this->get('/kelola/layanan')->assertOk();
+            $this->get('/kelola/kategori')->assertOk();
+            $name = 'Kategori '.($legacy ? 'satu' : 'dua');
+            $this->post('/kelola/kategori', ['name' => $name, 'active' => 1])->assertSessionHasNoErrors();
+            $this->assertDatabaseHas('complaint_categories', ['name' => $name]);
+        }
+    }
+
+    public function test_management_requires_an_active_petugas(): void
     {
         $this->assertSame('sqlite', config('database.default'));
         $this->assertSame(':memory:', config('database.connections.sqlite.database'));
         $this->get('/kelola/akun')->assertRedirect('/masuk');
-        foreach (['petugas', 'warga', 'lurah'] as $role) {
-            $user = User::factory()->create(['role' => $role, 'is_active' => true, 'can_manage' => $role !== 'petugas']);
+        foreach (['warga', 'lurah'] as $role) {
+            $user = User::factory()->create(['role' => $role, 'is_active' => true, 'can_manage' => true]);
             $this->actingAs($user);
             foreach (['akun', 'layanan', 'kategori'] as $section) {
                 $this->get("/kelola/$section")->assertForbidden();
@@ -162,17 +177,16 @@ class ManagementTest extends TestCase
         $this->assertGuest();
     }
 
-    public function test_last_active_manager_cannot_be_disabled_demoted_or_stripped_of_permission(): void
+    public function test_last_active_staff_cannot_be_disabled_or_demoted(): void
     {
         $actor = $this->manager();
         $this->manager(false);
-        User::factory()->create(['role' => 'petugas', 'is_active' => true, 'can_manage' => false]);
         $this->actingAs($actor);
-        $data = $actor->only('name', 'email', 'role', 'is_active', 'can_manage');
-        foreach ([['is_active' => false], ['can_manage' => false], ['role' => 'lurah', 'can_manage' => false]] as $change) {
-            $this->post("/kelola/akun/$actor->id", $change + $data)->assertSessionHasErrors('can_manage');
+        $data = $actor->only('name', 'email', 'role', 'is_active');
+        foreach ([['is_active' => false], ['role' => 'lurah']] as $change) {
+            $this->post("/kelola/akun/$actor->id", $change + $data)->assertSessionHasErrors('role');
         }
-        $this->post("/kelola/akun/$actor->id/status", ['is_active' => 0])->assertSessionHasErrors('can_manage');
+        $this->post("/kelola/akun/$actor->id/status", ['is_active' => 0])->assertSessionHasErrors('role');
         $this->assertSame($data, $actor->fresh()->only(array_keys($data)));
     }
 
@@ -182,15 +196,15 @@ class ManagementTest extends TestCase
         $this->actingAs($actor)->get('/kelola/akun/tambah')->assertOk()->assertSee('Konfirmasi kata sandi');
         $data = [
             'name' => 'Petugas Uji', 'email' => 'petugas@example.test', 'role' => 'petugas',
-            'can_manage' => 1, 'is_active' => 1, 'password' => 'Contoh-Uji-3434', 'password_confirmation' => 'Contoh-Uji-3434',
+            'is_active' => 1, 'password' => 'Contoh-Uji-3434', 'password_confirmation' => 'Contoh-Uji-3434',
         ];
         $this->post('/kelola/akun', ['role' => 'admin'] + $data)->assertSessionHasErrors('role');
-        $this->post('/kelola/akun', ['role' => 'warga'] + $data)->assertSessionHasErrors('can_manage');
         $this->post('/kelola/akun', ['password_confirmation' => 'beda'] + $data)->assertSessionHasErrors('password');
         $this->post('/kelola/akun', $data)->assertSessionHasNoErrors()->assertRedirect('/kelola/akun');
         $account = User::whereEmail($data['email'])->firstOrFail();
         $this->assertTrue(Hash::check($data['password'], $account->password));
-        $this->assertTrue($account->can_manage);
+        $this->actingAs($account)->get('/kelola/akun')->assertOk();
+        $this->actingAs($actor);
         $this->get('/kelola/akun?q=petugas%40example.test')->assertOk()->assertSee($account->email)
             ->assertDontSee("/kelola/akun/$actor->id/ubah", false);
         $this->get("/kelola/akun/$account->id/ubah")->assertOk()->assertSee($account->name)->assertDontSee($account->password);
@@ -198,7 +212,8 @@ class ManagementTest extends TestCase
             'name' => 'Nama Baru', 'email' => $account->email, 'role' => 'lurah', 'is_active' => 1, 'password' => '',
         ])->assertSessionHasNoErrors()->assertRedirect('/kelola/akun');
         $this->assertSame($account->password, $account->fresh()->password);
-        $this->assertFalse($account->fresh()->can_manage);
+        $this->actingAs($account->fresh())->get('/kelola/akun')->assertForbidden();
+        $this->actingAs($actor);
         foreach ([0, 1] as $active) {
             $this->post("/kelola/akun/$account->id/status", ['is_active' => $active])->assertSessionHasNoErrors();
             $this->assertDatabaseHas('users', ['id' => $account->id, 'name' => 'Nama Baru', 'role' => 'lurah', 'is_active' => $active]);

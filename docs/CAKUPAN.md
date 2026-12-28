@@ -14,8 +14,8 @@ Sumber: Laporan Capstone_Kelompok8 (1).pdf, versi folder Casptone Laporan, halam
 | UC-08 | Petugas menangani tiket atau memberi alasan duplikat/di luar kewenangan | Prioritas, penanggung jawab, tenggat dan bukti sesuai alur penanganan. |
 | UC-09 | Monitoring transaksi berdasarkan data tersimpan | Petugas dan Lurah. Bukan dashboard gabungan resmi Pemprov. |
 | UC-10 | Rekapitulasi dan unduhan hasil | Lurah. Gunakan angka aktual dari basis data portal. |
-| UC-11 | Pengelolaan akun dan hak akses | Petugas khusus. Tidak ada role Admin. Pengunjung adalah status belum login. |
-| UC-12 | Layanan, persyaratan, kewenangan dan kategori pengaduan | Petugas khusus. Pengajuan lama mempertahankan salinan aturan layanan ketika dibuat. |
+| UC-11 | Pengelolaan akun dan hak akses | Semua Petugas aktif. Tidak ada role Admin. Pengunjung adalah status belum login. |
+| UC-12 | Layanan, persyaratan, kewenangan dan kategori pengaduan | Semua Petugas aktif. Pengajuan lama mempertahankan salinan aturan layanan ketika dibuat. |
 
 ## Hal yang perlu divalidasi sebelum UAT
 

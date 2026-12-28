@@ -28,7 +28,7 @@ Artisan::command('portal:akun-demo', function () {
             foreach (['warga', 'petugas', 'lurah'] as $r) {
                 $password = bin2hex(random_bytes(12)).'X!';
                 $email = $r.'@capstone.test';
-                User::create(['name' => ucfirst($r).' Uji', 'email' => $email, 'role' => $r, 'can_manage' => $r === 'petugas', 'is_active' => true, 'password' => $password]);
+                User::create(['name' => ucfirst($r).' Uji', 'email' => $email, 'role' => $r, 'is_active' => true, 'password' => $password]);
                 $lines[] = $email.' | '.$password;
             }
             $body = implode(PHP_EOL, $lines).PHP_EOL;

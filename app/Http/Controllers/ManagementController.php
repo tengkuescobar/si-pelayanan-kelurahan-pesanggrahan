@@ -24,14 +24,14 @@ class ManagementController extends Controller
 
     private const TEMPLATES = ['f102.pdf' => 'F-1.02', 'f103.pdf' => 'F-1.03', 'f106.pdf' => 'F-1.06'];
 
-    private function lockManagers(User $actor): int
+    private function lockActiveStaff(User $actor): int
     {
         // Periksa ulang izin di dalam transaksi, sebelum mengunci data yang akan diubah.
-        $managers = User::where('role', 'petugas')->where('is_active', true)->where('can_manage', true)
+        $staff = User::where('role', 'petugas')->where('is_active', true)
             ->orderBy('id')->lockForUpdate()->pluck('id');
-        abort_unless($managers->containsStrict($actor->id), 403);
+        abort_unless($staff->containsStrict($actor->id), 403);
 
-        return $managers->count();
+        return $staff->count();
     }
 
     public function categories(ComplaintCategory $category): View
@@ -52,7 +52,7 @@ class ManagementController extends Controller
             'name.max' => 'Nama kategori maksimal 120 karakter.',
         ]);
         DB::transaction(function () use ($request, $category, $data) {
-            $this->lockManagers($request->user());
+            $this->lockActiveStaff($request->user());
             $category->fill($data)->save();
         }, 3);
 
@@ -75,7 +75,7 @@ class ManagementController extends Controller
     {
         $data = $this->serviceData($request, $service);
         DB::transaction(function () use ($request, $data, $service) {
-            $this->lockManagers($request->user());
+            $this->lockActiveStaff($request->user());
             $current = $service->exists ? Service::lockForUpdate()->findOrFail($service->id) : $service;
             if ($current->exists && (int) $data['version'] !== $current->version) {
                 throw ValidationException::withMessages(['version' => 'Layanan sudah berubah. Buka kembali formulir untuk melihat versi terbaru.']);
@@ -210,9 +210,9 @@ class ManagementController extends Controller
         }
         DB::transaction(function () use ($request, $account, $reject) {
             $actor = $request->user();
-            $this->lockManagers($actor);
+            $this->lockActiveStaff($actor);
             $user = User::lockForUpdate()->findOrFail($account->id);
-            abort_unless($user->role === 'warga' && ! $user->can_manage && ! $user->is_active
+            abort_unless($user->role === 'warga' && ! $user->is_active
                 && $user->awaitingApproval(), 409, 'Pendaftaran tidak lagi menunggu persetujuan.');
             if ($reject) {
                 $user->delete();
@@ -248,7 +248,6 @@ class ManagementController extends Controller
             'phone' => ['nullable', 'string', 'regex:/^\+?[0-9]{9,15}$/'],
             'role' => ['required', 'string', Rule::in(array_keys(self::ROLES))],
             'is_active' => 'required|boolean',
-            'can_manage' => 'boolean',
             'password' => [$account->exists ? 'nullable' : 'required', 'string', 'min:12', 'max:72', 'confirmed'],
         ], [
             'email.unique' => 'Email sudah digunakan oleh akun lain.',
@@ -259,10 +258,6 @@ class ManagementController extends Controller
         ]);
         if (empty($data['password'])) {
             unset($data['password']);
-        }
-        $data['can_manage'] = $request->boolean('can_manage');
-        if ($data['can_manage'] && $data['role'] !== 'petugas') {
-            throw ValidationException::withMessages(['can_manage' => 'Izin pengelolaan hanya untuk Petugas.']);
         }
 
         return $this->writeAccount($request, $account, $data);
@@ -277,14 +272,14 @@ class ManagementController extends Controller
     {
         $actor = $request->user();
         $saved = DB::transaction(function () use ($actor, $account, $data) {
-            $count = $this->lockManagers($actor);
+            $count = $this->lockActiveStaff($actor);
             $user = $account->exists ? User::lockForUpdate()->findOrFail($account->id) : $account;
             abort_if($user->awaitingApproval(), 403, 'Gunakan menu verifikasi pendaftaran.');
             $user->fill($data);
             if ($count === 1 && $user->is($actor)
-                && (! $user->is_active || ! $user->can_manage || $user->role !== 'petugas')) {
+                && (! $user->is_active || $user->role !== 'petugas')) {
                 throw ValidationException::withMessages([
-                    'can_manage' => 'Harus ada setidaknya satu Petugas aktif dengan izin pengelolaan.',
+                    'role' => 'Harus ada setidaknya satu Petugas aktif.',
                 ]);
             }
             $user->save();
@@ -304,7 +299,7 @@ class ManagementController extends Controller
             Auth::setUser($saved);
         }
 
-        return redirect($saved->is($actor) && ! $saved->can_manage ? '/profil' : '/kelola/akun')
+        return redirect($saved->is($actor) && $saved->role !== 'petugas' ? '/profil' : '/kelola/akun')
             ->with('success', 'Perubahan akun disimpan.');
     }
 }
