@@ -6,6 +6,7 @@ use App\Models\Application;
 use App\Models\Complaint;
 use App\Models\Service;
 use App\Models\User;
+use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -91,17 +92,40 @@ class PortalController extends Controller
     public function register(Request $r)
     {
         $r->merge(['email' => strtolower($r->string('email')->toString())]);
-        $a = $r->validate(['name' => 'required|string|min:2|max:100', 'email' => 'required|email|max:200|unique:users', 'phone' => ['nullable', 'regex:/^\+?[0-9]{9,15}$/'], 'password' => 'required|string|min:12|max:72|confirmed']);
-        Auth::login(User::create($a + ['role' => 'warga', 'can_manage' => false])->refresh());
+        $data = $r->validate([
+            'name' => 'required|string|min:2|max:100',
+            'nik' => ['required', 'string', 'regex:/^[0-9]{16}$/D'],
+            'email' => 'required|email|max:200|unique:users',
+            'phone' => ['nullable', 'regex:/^\+?[0-9]{9,15}$/'],
+            'password' => 'required|string|min:12|max:72|confirmed',
+        ], [
+            'nik.required' => 'NIK wajib diisi.',
+            'nik.regex' => 'NIK harus terdiri dari 16 angka.',
+        ]);
+        $nik = $data['nik'];
+        unset($data['nik']);
+        $user = new User($data);
+        $user->is_active = false;
+        $user->nik = $nik;
+        // Indeks unik terpisah karena hasil enkripsi NIK berbeda setiap kali disimpan.
+        $user->nik_hash = hash_hmac('sha256', 'registrasi-nik:'.$nik, app('encrypter')->getKey());
+        try {
+            $user->save();
+        } catch (UniqueConstraintViolationException) {
+            throw ValidationException::withMessages(['nik' => 'NIK atau email sudah digunakan. Hubungi petugas jika perlu bantuan.']);
+        }
 
-        return $this->afterLogin($r);
+        return redirect('/masuk')->with('success', 'Pendaftaran diterima. Tunggu persetujuan petugas sebelum masuk.');
     }
 
     public function login(Request $r)
     {
         $a = $r->validate(['email' => 'required|email|max:200', 'password' => 'required|string|max:255']);
-        if (! Auth::attempt(['email' => strtolower($a['email']), 'password' => $a['password'], 'is_active' => true])) {
-            throw ValidationException::withMessages(['email' => 'Email atau kata sandi salah, atau akun tidak aktif.']);
+        if (! Auth::attempt([
+            'email' => strtolower($a['email']), 'password' => $a['password'], 'is_active' => true,
+            fn ($query) => $query->where(fn ($q) => $q->whereNull('nik_hash')->orWhereNotNull('approved_at')),
+        ])) {
+            throw ValidationException::withMessages(['email' => 'Email atau kata sandi salah, akun belum disetujui, atau akun tidak aktif.']);
         }
 
         return $this->afterLogin($r);
@@ -156,6 +180,6 @@ class PortalController extends Controller
     {
         $this->mine()->whereNull('read_at')->update(['read_at' => now()]);
 
-        return back()->with('success','Semua notifikasi telah dibaca.');
+        return back()->with('success', 'Semua notifikasi telah dibaca.');
     }
 }

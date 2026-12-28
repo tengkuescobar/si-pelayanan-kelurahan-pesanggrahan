@@ -15,8 +15,14 @@ class PortalTest extends TestCase
     {
         $this->assertSame(':memory:', config('database.connections.sqlite.database'));
         $this->get('/warga/pengajuan')->assertRedirect('/masuk');
-        $this->post('/daftar', ['name' => 'Warga Tes', 'email' => 'akun@example.test', 'password' => 'Teknik-Uji-8080', 'password_confirmation' => 'Teknik-Uji-8080', 'role' => 'lurah', 'can_manage' => true])->assertRedirect();
+        $this->post('/daftar', ['name' => 'Warga Tes', 'nik' => '0000000000000002', 'email' => 'akun@example.test', 'password' => 'Teknik-Uji-8080', 'password_confirmation' => 'Teknik-Uji-8080', 'role' => 'lurah', 'can_manage' => true])->assertRedirect();
         $u = User::firstOrFail();
+        $this->assertGuest();
+        $this->assertFalse($u->is_active);
+        $manager = User::factory()->create(['role' => 'petugas', 'can_manage' => true]);
+        $this->actingAs($manager)->post('/kelola/akun/'.$u->id.'/verifikasi', ['confirmed' => 1])->assertRedirect('/kelola/akun');
+        $this->post('/keluar');
+        $this->post('/masuk', ['email' => $u->email, 'password' => 'Teknik-Uji-8080'])->assertRedirect('/warga/pengajuan');
         $this->assertAuthenticatedAs($u);
         $this->assertSame('warga', $u->role);
         $this->assertFalse($u->can_manage);
