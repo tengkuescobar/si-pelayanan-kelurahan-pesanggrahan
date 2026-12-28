@@ -29,6 +29,10 @@
                     </div>
                 </div></td>
                 <td>{{ ucfirst($account->role) }} @if($account->can_manage)<small class="muted">Pengelola</small>@endif</td>
+                @if($account->awaitingApproval())
+                <td><strong>Menunggu persetujuan</strong></td>
+                <td><a class="btn btn-primary" href="/kelola/akun/{{ $account->id }}/verifikasi">Periksa NIK</a></td>
+                @else
                 <td>@include('management.status', ['active' => $account->is_active])</td>
                 <td class="mg-actions"><div class="actions">
                     <a class="btn btn-secondary" href="/kelola/akun/{{ $account->id }}/ubah" aria-label="Ubah akun {{ $account->name }}">Ubah</a>
@@ -40,6 +44,7 @@
                     </form>
                     @endunless
                 </div></td>
+                @endif
             </tr>
         @endforeach
         </tbody>

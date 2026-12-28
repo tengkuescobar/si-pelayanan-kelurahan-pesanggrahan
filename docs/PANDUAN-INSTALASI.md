@@ -5,9 +5,14 @@ Prototipe akademik berbahasa Indonesia. **Gunakan data sintetis saja.** Bukan ka
 ## Membuka instalasi di komputer ini
 
 1. Buka **http://127.0.0.1:8008/**. Jika server berhenti, klik dua kali `JALANKAN-LOKAL.bat` di folder ini. Biarkan jendela terbuka. Untuk menghentikannya gunakan Ctrl+C. Tidak perlu menyalakan MySQL, Apache, Vite, atau npm.
-2. Klik **Daftar Akun** untuk membuat akun Warga. Untuk simulasi tiga peran, lihat `storage\app\private\akses-lokal.txt` di File Explorer pada instalasi lokal, bukan melalui browser. File berisi kredensial acak khusus instalasi ini. Simpan aman, ubah di Profil saya, kemudian hapus berkas akses. Jangan kirim ke chat, laporan atau repositori. Petugas uji mempunyai izin pengelolaan.
+2. Klik **Daftar Akun** dengan NIK sintetis unik 16 digit. Pendaftaran tidak otomatis masuk. Petugas dengan izin pengelolaan membuka **Kelola akun → Periksa NIK**, mencocokkan nama dan NIK, lalu mencentang konfirmasi dan memilih **Setujui akun**. Setelah itu warga dapat masuk. Akun lama tetap berlaku. Untuk simulasi tiga peran, lihat `storage\app\private\akses-lokal.txt` di File Explorer pada instalasi lokal, bukan melalui browser. File berisi kredensial acak khusus instalasi ini. Simpan aman, ubah di Profil saya, kemudian hapus berkas akses. Jangan kirim ke chat, laporan atau repositori. Petugas uji mempunyai izin pengelolaan.
+   Jika data tidak cocok, petugas pengelola dapat mencentang konfirmasi terpisah lalu memilih **Tolak pendaftaran**. Tindakan ini menghapus permanen hanya pendaftaran warga yang masih menunggu dan belum aktif. NIK dan email dapat digunakan untuk mendaftar kembali. Akun lama dan akun yang pernah disetujui tidak dapat ditolak. Jika masih ragu, pilih **Kembali** tanpa mengubah pendaftaran.
 3. Gunakan tiga profil browser terpisah bila ingin masuk sebagai Warga, Petugas, dan Lurah bersamaan. Tab pada satu profil berbagi sesi. Menu akun terletak pada avatar kanan atas. Ikon lonceng membuka notifikasi yang tersimpan. Bukan push/SMS/WhatsApp.
 4. Untuk instalasi yang sudah berjalan, **jangan** mengulang `key:generate`, migrasi awal atau setup akun. Tidak ada data bisnis contoh di basis data yang diserahkan. Beranda dan katalog memakai data dari tabel layanan; rekap akan kosong sampai transaksi dicatat.
+
+## Memperbarui instalasi lama
+
+Cadangkan database dan simpan `APP_KEY` secara aman. Periksa `php artisan migrate:status` pada database tujuan sebelum menjalankan `php artisan migrate`. Tidak perlu seeding ulang. NIK pendaftar baru disimpan terenkripsi dengan indeks HMAC untuk mencegah duplikasi. Jangan mengganti `APP_KEY` tanpa rencana enkripsi ulang dan pembuatan ulang indeks. Persetujuan manual bukan validasi Dukcapil. Akun lama tanpa NIK tetap dapat digunakan; NIK mereka belum tercakup dalam pemeriksaan duplikasi.
 
 ## Skenario peragaan
 

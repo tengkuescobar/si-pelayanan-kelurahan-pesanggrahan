@@ -11,7 +11,7 @@ class PortalRole
     public function handle(Request $request, Closure $next, string ...$roles)
     {
         $u = $request->user();
-        if ($u && ! $u->is_active) {
+        if ($u && (! $u->is_active || $u->awaitingApproval())) {
             Auth::logout();
             $request->session()->invalidate();
             $request->session()->regenerateToken();

@@ -187,13 +187,53 @@ class ManagementController extends Controller
 
         $accounts = User::query()
             ->when($q !== '', fn ($query) => $query->whereAny(['name', 'email'], 'like', "%$q%"))
+            ->orderByRaw('CASE WHEN nik_hash IS NOT NULL AND approved_at IS NULL THEN 0 ELSE 1 END')
             ->orderBy('name')->orderBy('id')->paginate(15)->withQueryString();
 
         return view('management.accounts', compact('accounts', 'q'));
     }
 
+    public function reviewRegistration(User $account): View
+    {
+        abort_unless($account->role === 'warga' && $account->awaitingApproval(), 404);
+
+        return view('management.registration', compact('account'));
+    }
+
+    public function approveRegistration(Request $request, User $account): RedirectResponse
+    {
+        $reject = $request->routeIs('management.registration.reject');
+        if ($reject) {
+            $request->validate(['confirm_rejection' => 'accepted'], ['confirm_rejection.accepted' => 'Konfirmasikan penolakan dan penghapusan pendaftaran terlebih dahulu.']);
+        } else {
+            $request->validate(['confirmed' => 'accepted'], ['confirmed.accepted' => 'Konfirmasikan pemeriksaan NIK terlebih dahulu.']);
+        }
+        DB::transaction(function () use ($request, $account, $reject) {
+            $actor = $request->user();
+            $this->lockManagers($actor);
+            $user = User::lockForUpdate()->findOrFail($account->id);
+            abort_unless($user->role === 'warga' && ! $user->can_manage && ! $user->is_active
+                && $user->awaitingApproval(), 409, 'Pendaftaran tidak lagi menunggu persetujuan.');
+            if ($reject) {
+                $user->delete();
+
+                return;
+            }
+            $user->approved_by = $actor->id;
+            $user->approved_at = now();
+            $user->is_active = true;
+            $user->save();
+        }, 3);
+
+        return redirect('/kelola/akun')->with('success', $reject
+            ? 'Pendaftaran ditolak dan dihapus. NIK dan email dapat digunakan untuk mendaftar kembali.'
+            : 'Akun warga disetujui. Warga sudah dapat masuk.');
+    }
+
     public function accountForm(User $account): View
     {
+        abort_if($account->awaitingApproval(), 403);
+
         return view('management.account-form', ['account' => $account, 'roles' => self::ROLES]);
     }
 
@@ -239,6 +279,7 @@ class ManagementController extends Controller
         $saved = DB::transaction(function () use ($actor, $account, $data) {
             $count = $this->lockManagers($actor);
             $user = $account->exists ? User::lockForUpdate()->findOrFail($account->id) : $account;
+            abort_if($user->awaitingApproval(), 403, 'Gunakan menu verifikasi pendaftaran.');
             $user->fill($data);
             if ($count === 1 && $user->is($actor)
                 && (! $user->is_active || ! $user->can_manage || $user->role !== 'petugas')) {
