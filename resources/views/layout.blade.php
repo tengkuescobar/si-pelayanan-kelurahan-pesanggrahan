@@ -11,7 +11,7 @@ $publicPage=!$viewer||request()->is('/','layanan','layanan/*','panduan','lacak',
 $desk=match($roleName){'warga'=>'/warga/pengajuan','petugas'=>'/petugas/pengajuan',default=>'/profil'};
 $top=['/'=>['Beranda','home'],'/layanan'=>['Layanan Administrasi','file'],'/pengaduan'=>['Pengaduan Warga','msg'],'/panduan'=>['Panduan Layanan','book'],'/lacak'=>['Lacak Status','search']];
 $side=match($roleName){'warga'=>['/warga/pengajuan'=>['Pengajuan saya','file'],'/warga/pengaduan'=>['Pengaduan saya','msg']], 'petugas'=>['/petugas/pengajuan'=>['Antrean pelayanan','folder'],'/petugas/pengesahan'=>['Pengesahan','check'],'/petugas/pengaduan'=>['Pengaduan warga','msg'],'/monitoring'=>['Monitoring','chart']], 'lurah'=>['/profil'=>['Ruang Lurah','home'],'/lurah/pengesahan'=>['Pengesahan','check'],'/monitoring'=>['Monitoring','chart'],'/rekap'=>['Rekapitulasi','box']],default=>[]};
-if($roleName==='petugas' && $viewer->can_manage)$side+=['/kelola/akun'=>['Kelola akun','users'],'/kelola/layanan'=>['Jenis layanan','file'],'/kelola/kategori'=>['Kategori pengaduan','box']];
+if($roleName==='petugas')$side+=['/kelola/akun'=>['Kelola akun','users'],'/kelola/layanan'=>['Jenis layanan','file'],'/kelola/kategori'=>['Kategori pengaduan','box']];
 $navItems=$publicPage?$top:$side;
 @endphp
 <body class="{{$publicPage?'public':'workspace'}}"><a class="skip" href="#utama">Ke isi halaman</a>

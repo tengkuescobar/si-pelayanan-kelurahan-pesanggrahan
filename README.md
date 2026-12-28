@@ -25,6 +25,8 @@ Aplikasi sudah berfungsi sebelum dimasukkan ke GitHub. `main` adalah versi dasar
 
 Controller berada di `app/Http/Controllers/`, service di `app/Services/` dan nama tampilan relatif terhadap `resources/views/`. [Matriks per UC](PEMBAGIAN-TUGAS.md) mencantumkan path lengkap, method, pengujian, dan kriteria penerimaan. Untuk file bersama, ubah hanya bagian yang terkait dengan Issue. Jangan unggah `.env`, database, kredensial, identitas warga atau dokumen nyata.
 
+Untuk VPS demo terisolasi, lihat [panduan Lightsail](docs/DEMO-LIGHTSAIL.md).
+
 ## Instalasi baru
 
 ```bash
@@ -50,7 +52,7 @@ Buka [portal lokal](http://127.0.0.1:8008). Di Windows dapat memakai `JALANKAN-L
 
 - Pelayanan: registrasi pernyataan ahli waris, PM1, perubahan KK, pindah keluar dan pendampingan usaha/NIB. Jadwal kunjungan mengikuti pengajuan, bukan nomor antrean loket.
 - Keputusan internal mengikuti versi layanan. **Disahkan** adalah keputusan dokumen. **Selesai** berarti hasil siap. **Diterima Warga** hanya setelah penyerahan fisik. Tidak ada penerbitan TTE atau perizinan resmi.
-- Pengaduan wilayah: tiket, verifikasi, penugasan, tenggat, bukti dan riwayat privat. Monitoring oleh Petugas dan Lurah, rekap PDF oleh Lurah. Pengelolaan akun/layanan oleh Petugas berizin khusus.
+- Pengaduan wilayah: tiket, verifikasi, penugasan, tenggat, bukti dan riwayat privat. Monitoring oleh Petugas dan Lurah, rekap PDF oleh Lurah. Pengelolaan akun/layanan oleh semua Petugas aktif.
 
 ## Pengujian dan dokumentasi
 

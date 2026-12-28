@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Middleware\Manager;
 use App\Http\Middleware\PortalRole;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -17,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo('/masuk');
         $middleware->redirectUsersTo('/profil');
         $middleware->web(append: [PortalRole::class]);
-        $middleware->alias(['role' => PortalRole::class, 'manager' => Manager::class]);
+        $middleware->alias(['role' => PortalRole::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->dontFlash('nik');

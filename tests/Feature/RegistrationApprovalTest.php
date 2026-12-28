@@ -49,7 +49,7 @@ class RegistrationApprovalTest extends TestCase
         $this->post('/masuk', $data)->assertSessionHasErrors('email');
         $this->assertGuest();
         $url = '/kelola/akun/'.$user->id;
-        $manager = User::factory()->create(['role' => 'petugas', 'can_manage' => true]);
+        $manager = User::factory()->create(['role' => 'petugas', 'can_manage' => false]);
         $this->actingAs($manager)->get('/kelola/akun')->assertSee('Menunggu persetujuan')->assertDontSee($data['nik']);
         $this->get($url.'/verifikasi')->assertOk()->assertSee($data['nik'])->assertSee('Setujui akun');
         $this->post($url.'/status', ['is_active' => 1])->assertForbidden();
@@ -74,7 +74,7 @@ class RegistrationApprovalTest extends TestCase
         $this->post('/daftar', $data)->assertRedirect('/masuk');
         $pending = User::sole();
         $url = '/kelola/akun/'.$pending->id;
-        $manager = User::factory()->create(['role' => 'petugas', 'can_manage' => true]);
+        $manager = User::factory()->create(['role' => 'petugas', 'can_manage' => false]);
         $this->actingAs($manager)->get($url.'/verifikasi')->assertSee($url.'/tolak')->assertSee('Tolak pendaftaran');
         $this->post($url.'/tolak', ['confirmed' => 1])->assertSessionHasErrors('confirm_rejection');
         $this->assertTrue($pending->refresh()->awaitingApproval());
@@ -93,7 +93,7 @@ class RegistrationApprovalTest extends TestCase
     {
         $this->post('/daftar', $this->form());
         $approved = User::sole();
-        $this->actingAs(User::factory()->create(['role' => 'petugas', 'can_manage' => true]));
+        $this->actingAs(User::factory()->create(['role' => 'petugas', 'can_manage' => false]));
         $this->post('/kelola/akun/'.$approved->id.'/verifikasi', ['confirmed' => 1, 'confirm_rejection' => 1, 'reject' => 1])
             ->assertRedirect('/kelola/akun');
         $this->assertNotNull($approved->refresh()->approved_at);
@@ -108,7 +108,7 @@ class RegistrationApprovalTest extends TestCase
         }
     }
 
-    public function test_only_an_active_account_manager_can_review_approve_or_reject(): void
+    public function test_only_active_staff_can_review_approve_or_reject(): void
     {
         $this->post('/daftar', $this->form());
         $user = User::sole();
@@ -116,7 +116,7 @@ class RegistrationApprovalTest extends TestCase
         $reject = '/kelola/akun/'.$user->id.'/tolak';
         $this->get($url)->assertRedirect('/masuk');
         $this->post($reject, ['confirm_rejection' => 1])->assertRedirect('/masuk');
-        foreach (['warga', 'petugas', 'lurah'] as $role) {
+        foreach (['warga', 'lurah'] as $role) {
             $this->actingAs(User::factory()->create(['role' => $role, 'can_manage' => false]));
             $this->get($url)->assertForbidden();
             $this->post($url, ['confirmed' => 1])->assertForbidden();

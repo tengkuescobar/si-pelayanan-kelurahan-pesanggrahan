@@ -209,12 +209,12 @@ Peninjau silang: **Anggota 1**.
 
 ### UC-11 · Akun dan hak akses
 
-**Tugas:** Bandingkan Petugas biasa dan Petugas pengelola. Uji pencabutan izin dan perlindungan pengelola aktif terakhir pada data lokal terisolasi.
+**Tugas:** Uji kesetaraan akses seluruh Petugas aktif, verifikasi pendaftaran dan perlindungan Petugas aktif terakhir pada data lokal terisolasi.
 
-**Diterima bila:** Akses mengikuti izin saat ini; penonaktifan tidak menghapus riwayat dan pengelola aktif terakhir tidak dapat dicabut.
+**Diterima bila:** Warga dan Lurah tidak dapat mengelola akun. Penonaktifan tidak menghapus riwayat dan Petugas aktif terakhir tidak dapat dinonaktifkan atau diganti perannya.
 
 - Branch: `test/uc11-akun` · [Cari Issue](https://github.com/tengkuescobar/si-pelayanan-kelurahan-pesanggrahan/issues?q=is%3Aissue+UC-11)
-- Controller: `ManagementController` → `accounts, accountForm, saveAccount, accountStatus, writeAccount`
+- Controller: `ManagementController` → `accounts, reviewRegistration, approveRegistration, accountForm, saveAccount, accountStatus, writeAccount`
 - Uji: `php vendor/bin/phpunit --filter ManagementTest`
 - Jalur yang dipelajari dan diubah **bila diperlukan**:
   - [`app/Http/Controllers/ManagementController.php`](app/Http/Controllers/ManagementController.php)
@@ -222,7 +222,7 @@ Peninjau silang: **Anggota 1**.
   - [`resources/views/management/account-form.blade.php`](resources/views/management/account-form.blade.php)
   - [`resources/views/management/status.blade.php`](resources/views/management/status.blade.php)
   - [`routes/management.php`](routes/management.php)
-  - [`app/Http/Middleware/Manager.php`](app/Http/Middleware/Manager.php)
+  - [`app/Http/Middleware/PortalRole.php`](app/Http/Middleware/PortalRole.php)
   - [`app/Models/User.php`](app/Models/User.php)
   - [`tests/Feature/ManagementTest.php`](tests/Feature/ManagementTest.php)
 

@@ -41,7 +41,7 @@ class PortalTest extends TestCase
     public function test_staff_access_inactive_sessions_and_tracking(): void
     {
         $u = User::factory()->create(['role' => 'petugas']);
-        $this->actingAs($u)->get('/kelola/akun')->assertForbidden();
+        $this->actingAs($u)->get('/kelola/akun')->assertOk();
         $u->forceFill(['is_active' => false])->save();
         $this->get('/profil')->assertRedirect('/masuk');
         $this->assertGuest();

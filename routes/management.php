@@ -3,7 +3,7 @@
 use App\Http\Controllers\ManagementController;
 use Illuminate\Support\Facades\Route;
 
-Route::middleware(['auth', 'role:petugas', 'manager'])->prefix('kelola')->controller(ManagementController::class)->group(function () {
+Route::middleware(['auth', 'role:petugas'])->prefix('kelola')->controller(ManagementController::class)->group(function () {
     Route::get('akun', 'accounts');
     Route::get('akun/tambah', 'accountForm');
     Route::get('akun/{account}/verifikasi', 'reviewRegistration')->whereNumber('account');
